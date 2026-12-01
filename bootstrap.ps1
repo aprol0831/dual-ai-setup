@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = "Stop"
+# Antigravity + Claude Pro Dual-Engine Bootstrap
+$ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
@@ -9,7 +10,7 @@ $zipFile = Join-Path $tempRoot "repo.zip"
 New-Item -ItemType Directory -Force -Path $tempRoot | Out-Null
 
 try {
-    Write-Host "⬇️  正在從 GitHub 下載雙引擎設定包..." -ForegroundColor Cyan
+    Write-Host "Downloading dual-ai-setup from GitHub..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $zipUrl -OutFile $zipFile -UseBasicParsing
 
     Expand-Archive -Path $zipFile -DestinationPath $tempRoot -Force
